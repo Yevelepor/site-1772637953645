@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YZV Official</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 40px 20px;
+      animation: fadeDown 1s ease;
+    }
+
+    header img {
+      width: 180px;
+      margin-bottom: 15px;
+      animation: glow 2s infinite alternate;
+    }
+
+    nav {
+      background: rgba(0,0,0,0.4);
+      padding: 15px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #00f2fe;
+    }
+
+    section {
+      padding: 70px 20px;
+      animation: fadeUp 1s ease;
+    }
+
+    iframe {
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .counter {
+      font-size: 24px;
+      margin-top: 10px;
+      color: #00f2fe;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 25px;
+      background: rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeDown {
+      from {opacity:0; transform:translateY(-30px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    @keyframes fadeUp {
+      from {opacity:0; transform:translateY(30px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    @keyframes glow {
+      from {filter: drop-shadow(0 0 5px #00f2fe);}
+      to {filter: drop-shadow(0 0 20px #00f2fe);}
+.visit-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #ff0000, #ff5e00);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 30px;
+  transition: 0.3s;
+  box-shadow: 0 0 15px rgba(255,0,0,0.6);
+}
+
+.visit-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255,0,0,0.9);
+}
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <!-- LOGO FROM FOLDER -->
+  <img src=https://yt3.ggpht.com/btvPMGMHseNoPzCeZWkPoLphaLHWchiFJxPd70VwsLq1N1jV6PCnYz5peU_G5pP4CTlC5isZyak=s176-c-k-c0x00ffffff-no-rj-mo alt="YZV Logo">
+
+  <h1>YZV Official</h1>
+  <p>@YZV-z1h</p>
+
+  <div class="counter" id="subCount">
+  Loading Subscribers...
+</div>
+
+<a href="https://www.youtube.com/@YZV-z1h" target="_blank" class="visit-btn">
+  ▶ Visit Channel
+</a>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#youtube">YouTube</a>
+</nav>
+
+<section id="about">
+  <h2>About YZV</h2>
+  <p>We create high quality animations and creative YouTube content and subscribe to yousha gaming too.</p>
+</section>
+
+<section id="youtube">
+  <h2>Latest Videos</h2>
+
+  <!-- REAL YOUTUBE CHANNEL EMBED -->
+  <iframe width="560" height="315"
+    src="https://www.youtube.com/embed?listType=user_uploads&list=YZV-z1h"
+    frameborder="0" allowfullscreen>
+  </iframe>
+</section>
+
+<footer>
+  © 2026 YZV Official | All Rights Reserved
+</footer>
+
+<script>
+  // ⚠️ YOU NEED A YOUTUBE API KEY
+  const API_KEY = "AIzaSyA_wpnqhgCjF285NMzksuBA-wJ9mUEJgDI";
+  const CHANNEL_HANDLE = "@YZV-z1h";
+
+  async function getSubscribers() {
+    try {
+      // First get channel ID using handle
+      const search = await fetch(
+        `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${CHANNEL_HANDLE}&type=channel&key=${API_KEY}`
+      );
+      const searchData = await search.json();
+      const channelId = searchData.items[0].snippet.channelId;
+
+      // Then get subscriber count
+      const response = await fetch(
+        `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${channelId}&key=${API_KEY}`
+      );
+
+      const data = await response.json();
+      const subs = data.items[0].statistics.subscriberCount;
+
+      document.getElementById("subCount").innerText =
+        Number(subs).toLocaleString() + " Subscribers";
+
+    } catch (error) {
+      document.getElementById("subCount").innerText =
+        "Subscribers Hidden or API Error";
+    }
+  }
+
+  getSubscribers();
+</script>
+
+</body>
+</html>
